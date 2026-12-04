@@ -54,9 +54,11 @@
 .btn:is(:hover,:active,:focus-visible){background:var(--n);color:var(--white)}
 .btn:focus-visible{outline:2px solid var(--n);outline-offset:2px;box-shadow:0 0 0 2px var(--white)}
 .hero .btn:focus-visible,.cta .btn:focus-visible{outline-color:var(--white);box-shadow:0 0 0 2px var(--n)}
-.hero .outline,.card .outline{color:var(--outline-text,var(--n));border-color:var(--outline-border,var(--b))}
+.hero .outline{color:var(--outline-text,var(--n));border-color:var(--outline-border,var(--b))}
 .hero .outline{--outline-text:var(--white);--outline-border:var(--beige)}
-.hero .outline:is(:hover,:active,:focus-visible),.card .outline:is(:hover,:active,:focus-visible){background:var(--outline-hover,var(--n));color:var(--outline-hover-text,var(--white))}
+.hero .outline:is(:hover,:active,:focus-visible){background:var(--outline-hover,var(--n));color:var(--outline-hover-text,var(--white))}
+.card .btn.outline{background:var(--explore-fill,var(--b));color:var(--explore-text,var(--white));border-color:var(--explore-fill,var(--b))}
+.card .btn.outline:is(:hover,:active,:focus-visible){background:var(--explore-hover,#653821);border-color:var(--explore-hover,#653821)}
 .cta .btn{background:var(--paper);color:var(--n)}
 .cta .btn:is(:hover,:active,:focus-visible){background:var(--beige);color:var(--n)}
 .filter:not(.active):hover{background:var(--paper)}
@@ -71,7 +73,7 @@
 .heroGrid>*{min-width:0}
 .heroGrid>div:first-child{position:relative;z-index:1}
 .heroGrid,.pagehero,.card,.service,.cta,.footgrid{overflow-wrap:anywhere}
-.visual,.projectart{text-align:center}
+.visual,.projectart{text-align:center}.who-we-are-visual{position:relative;overflow:hidden;background:none}.who-we-are-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
 
 .card{background:var(--paper);color:var(--ink)}
 .grid>.card:nth-child(4n+1),.grid>.service:nth-child(3n+2){background:var(--beige)}
@@ -79,10 +81,9 @@
 .grid>.card:nth-child(4n+4){background:var(--card-caramel)}
 .grid>.card:nth-child(4n+4) p{color:var(--ink)}
 .grid>.card:nth-child(4n+3){
-  --outline-text:var(--white);
-  --outline-border:var(--beige);
-  --outline-hover:var(--paper);
-  --outline-hover-text:var(--n);
+  --explore-fill:#F2D5B5;
+  --explore-text:var(--n);
+  --explore-hover:#F7DFC5;
   background:linear-gradient(135deg,var(--n),var(--copper));
   border-color:var(--b);
   color:var(--white)
