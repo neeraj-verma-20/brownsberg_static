@@ -1,0 +1,1 @@
+Add Brownsberg-approved logo, portfolio images, video thumbnails and brand assets here. Do not publish client work without permission.
