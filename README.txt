@@ -22,3 +22,13 @@ BEFORE PUBLISHING
 
 IMPORTANT
 This package contains front-end files only. It is not connected to hosting and has not been published to the Brownsberg domain. The exact domain name and hosting access were not supplied.
+
+
+For Video Just Do: 
+
+BROWNSBERG/
+├── assets/
+│   └── hero-video.mp4
+├── index.html
+├── styles.css
+└── script.js
