@@ -2,7 +2,47 @@
 const m=document.querySelector('.menu');if(m)m.onclick=()=>document.querySelector('.links').classList.toggle('open');
 document.querySelectorAll('[data-year]').forEach(x=>x.textContent=new Date().getFullYear());
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.project').forEach(p=>p.hidden=!(b.dataset.filter==='all'||p.dataset.cat===b.dataset.filter))});
-const f=document.querySelector('#enquiry');if(f)f.onsubmit=e=>{e.preventDefault();const email=f.dataset.email;if(email==='YOUR_BUSINESS_EMAIL'){alert('Configure Brownsberg official enquiry email in contact.html before publishing.');return;}const d=new FormData(f);const body=[...d.entries()].map(([k,v])=>k+': '+v).join('\\n');location.href='mailto:'+email+'?subject='+encodeURIComponent('Brownsberg project enquiry')+'&body='+encodeURIComponent(body)};
+const enquiryForm = document.querySelector('#enquiry');
+if (enquiryForm) {
+  const submitButton = enquiryForm.querySelector('[type="submit"]');
+  const status = enquiryForm.querySelector('.enquiry-status');
+
+  enquiryForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submitButton.disabled) return;
+
+    submitButton.disabled = true;
+    status.classList.remove('is-error');
+    status.textContent = 'Sending enquiry...';
+
+    try {
+      const formData = new FormData(enquiryForm);
+      formData.set('replyto', formData.get('email'));
+
+      const response = await fetch(enquiryForm.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(Object.fromEntries(formData)),
+        redirect: 'error',
+      });
+      const result = await response.json();
+      if (!response.ok || result?.success !== true) {
+        throw new Error('Web3Forms did not confirm submission');
+      }
+
+      enquiryForm.reset();
+      status.textContent = 'Thank you for your enquiry. Our team will get back to you shortly.';
+    } catch {
+      status.classList.add('is-error');
+      status.textContent = 'Unable to submit your enquiry. Please try again or contact us at contact@brownsberg.com.';
+    } finally {
+      submitButton.disabled = false;
+    }
+  });
+}
 
 const heroVideo = document.querySelector('.heroVideo video');
 if (heroVideo) {
