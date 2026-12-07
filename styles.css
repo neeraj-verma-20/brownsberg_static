@@ -83,6 +83,10 @@
 .card{background:var(--paper);color:var(--ink)}
 .grid > :is(.card, .service){background:var(--beige);color:var(--n)}
 .grid > :is(.card, .service) :is(p, .icon){color:var(--n)}
+@media (width <= 650px){
+  .grid > :is(.card, .service):nth-child(3n+2 of :not([hidden])){background-color:var(--card-copper)}
+  .grid > :is(.card, .service):nth-child(3n of :not([hidden])){background-color:var(--card-caramel)}
+}
 @media (650px < width <= 900px){
   .grid.g4 > :is(.card, .service):nth-child(even of :not([hidden])){background-color:var(--card-copper)}
 }
